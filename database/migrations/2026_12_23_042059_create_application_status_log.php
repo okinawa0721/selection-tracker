@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('application_status_log', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('application_id')->constrained()->cascadeOnDelete();
+            $table->string('from_status',32)->nullable();
+            $table->string('to_status',32);
+            $table->text('note')->nullable();
+            $table->timestamp('changed_at');
             $table->timestamps();
+
+            $table->index(['application_id', 'changed_at']);
         });
     }
 

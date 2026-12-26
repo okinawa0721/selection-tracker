@@ -13,7 +13,15 @@ return new class extends Migration
     {
         Schema::create('interviews', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('application_id')->constrained()->cascadeOnDelete();
+            $table->unsignedTinyInteger('round');
+            $table->dateTime('scheduled_at');
+            $table->string('format', 32)->default('online');
+            $table->string('result', 32)->default('pending');
+            $table->text('notes')->nullable();
             $table->timestamps();
+
+            $table->index(['application_id', 'scheduled_at']);
         });
     }
 

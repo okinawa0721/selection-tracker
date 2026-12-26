@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('applications', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('company_id')->constrained()->cascadeOnDelete();
+            $table->string('position_title');
+            $table->string('channel')->nullable();
+            $table->string('status', 32)->default('applied');
+            $table->date('applied_at')->nullable();
             $table->timestamps();
+
+            $table->index(['company_id','status']);
         });
     }
 
